@@ -1,5 +1,8 @@
 from ollama import Client
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class OllamaClient:
     def __init__(self):
@@ -7,7 +10,7 @@ class OllamaClient:
             host="https://ollama.com",
             headers={
             'Authorization': (
-                'Bearer 0e72efa278764b12a3143a758fd8f296.z7w1MGIgVijyqpmrcHD61dzB'
+                'Bearer ' + os.getenv("OLLAMA_API_KEY")
                 )
             },
         )
